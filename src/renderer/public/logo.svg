@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Background squircle gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="52%" stop-color="#141C3A"/>
+      <stop offset="100%" stop-color="#241B52"/>
+    </linearGradient>
+
+    <!-- Ambient glows -->
+    <radialGradient id="glowCyan" cx="28%" cy="72%" r="52%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowViolet" cx="76%" cy="28%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner border highlight -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.50"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Back speech node gradient -->
+    <linearGradient id="backBubbleGrad" x1="15%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+
+    <!-- Front speech node gradient -->
+    <linearGradient id="frontBubbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+
+    <!-- Top gloss sheen -->
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Ring gradient -->
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <filter id="dropShadow" x="-18%" y="-18%" width="136%" height="142%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#040712" flood-opacity="0.62"/>
+    </filter>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#0EA5E9" flood-opacity="0.35"/>
+    </filter>
+
+    <clipPath id="squircleClip">
+      <rect x="64" y="64" width="896" height="896" rx="212" ry="212"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base squircle -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="64" y="64" width="896" height="896" fill="url(#bgGrad)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#glowCyan)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#glowViolet)"/>
+
+    <!-- Subtle geometric omni orbital ring -->
+    <circle cx="512" cy="512" r="342" fill="none" stroke="url(#orbitGrad)" stroke-width="5" opacity="0.72"/>
+    <circle cx="512" cy="512" r="286" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.06"/>
+
+    <!-- Tiny orbital node dots -->
+    <circle cx="236" cy="306" r="14" fill="#67E8F9" opacity="0.85"/>
+    <circle cx="792" cy="712" r="12" fill="#C084FC" opacity="0.85"/>
+    <circle cx="752" cy="240" r="8" fill="#E0E7FF" opacity="0.55"/>
+
+    <!-- Subtle upper inner sheen -->
+    <ellipse cx="512" cy="110" rx="440" ry="220" fill="#FFFFFF" opacity="0.045"/>
+  </g>
+
+  <!-- Squircle crisp inner stroke -->
+  <rect x="68" y="68" width="888" height="888" rx="208" ry="208"
+        fill="none" stroke="url(#borderGrad)" stroke-width="8"/>
+
+  <!-- Emblem group -->
+  <g filter="url(#dropShadow)">
+    <!-- Back rounded chat node (upper right) -->
+    <path d="M472 252
+             H704
+             C768 252 818 302 818 366
+             V492
+             C818 556 768 606 704 606
+             H688
+             L734 686
+             C742 699 729 714 715 708
+             L608 606
+             H472
+             C408 606 358 556 358 492
+             V366
+             C358 302 408 252 472 252 Z"
+          fill="url(#backBubbleGrad)" opacity="0.96"/>
+
+    <!-- Back bubble subtle top highlight -->
+    <path d="M476 266 H700 C754 266 798 308 802 362 H374 C378 308 422 266 476 266 Z"
+          fill="url(#glossGrad)"/>
+
+    <!-- Back bubble accent lines (representing secondary channel) -->
+    <rect x="468" y="340" width="224" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.34"/>
+    <rect x="536" y="388" width="156" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.22"/>
+
+    <!-- Front primary omni chat node (lower left) -->
+    <g filter="url(#softGlow)">
+      <path d="M320 398
+               H566
+               C634 398 688 452 688 520
+               V628
+               C688 696 634 750 566 750
+               H392
+               L278 830
+               C264 840 246 828 250 812
+               L278 740
+               C228 722 198 678 198 628
+               V520
+               C198 452 252 398 320 398 Z"
+            fill="url(#frontBubbleGrad)"/>
+
+      <!-- Crisp glass top rim on front bubble -->
+      <path d="M322 414 H564 C622 414 669 458 673 514 H213 C217 458 264 414 322 414 Z"
+            fill="url(#glossGrad)"/>
+
+      <!-- Subtle border highlight on front bubble -->
+      <path d="M320 402
+               H566
+               C632 402 684 454 684 520
+               V628
+               C684 694 632 746 566 746
+               H390
+               L282 822
+               C271 830 256 820 259 807
+               L285 738
+               C234 720 202 677 202 628
+               V520
+               C202 454 254 402 320 402 Z"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="6"/>
+    </g>
+
+    <!-- Three unified luminous message dots inside front bubble -->
+    <circle cx="348" cy="574" r="36" fill="#FFFFFF"/>
+    <circle cx="443" cy="574" r="36" fill="#FFFFFF"/>
+    <circle cx="538" cy="574" r="36" fill="#FFFFFF"/>
+  </g>
+</svg>
