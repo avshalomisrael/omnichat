@@ -13,6 +13,7 @@
     "build:main": "tsc -p tsconfig.main.json",
     "dist": "npm run build && electron-builder",
     "dist:mac": "npm run build && electron-builder --mac",
+    "dist:mac:signed": "npm run build && electron-builder --mac --publish=never",
     "dist:win": "npm run build && electron-builder --win",
     "dist:all": "npm run build && electron-builder --mac --win"
   },
@@ -71,8 +72,15 @@
     "mac": {
       "icon": "build/icon.icns",
       "category": "public.app-category.social-networking",
-      "hardenedRuntime": false,
+      "hardenedRuntime": true,
       "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "OmniChat uses your microphone for voice calls inside connected chat apps.",
+        "NSCameraUsageDescription": "OmniChat uses your camera for video calls inside connected chat apps."
+      },
       "artifactName": "OmniChat-${version}-mac-${arch}.${ext}",
       "target": [
         {
